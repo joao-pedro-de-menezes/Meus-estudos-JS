@@ -1,0 +1,191 @@
+/* =========================================
+   RESET BÁSICO E FONTE MODERNA
+   ========================================= */
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================
+   FUNDO DA PÁGINA (DARK MODE)
+   ========================================= */
+body {
+    background-color: #121212; /* Cinza super escuro, quase preto */
+    color: #e0e0e0; /* Texto claro para dar contraste */
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+    height: 100vh;           /* Ocupa a altura toda da tela */
+}
+
+/* =========================================
+   CONTAINER DO FORMULÁRIO (O "CARD")
+   ========================================= */
+.container {
+    background-color: #1e1e1e; /* Um pouco mais claro que o fundo para destacar */
+    padding: 40px 30px;
+    border-radius: 12px; /* Bordas arredondadas e modernas */
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Sombra suave */
+    
+    /* Posição relativa para podermos colocar a cruz absoluta lá dentro */
+    position: relative; 
+    overflow: hidden; /* Não deixa a cruz vazar para fora do card */
+}
+
+/* O Detalhe Listrado Estratégico (Topo do Card) */
+.container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    /* Listras vermelhas finas e modernas em 45 graus */
+    background: repeating-linear-gradient(
+        45deg,
+        #d32f2f,
+        #d32f2f 10px,
+        #b71c1c 10px,
+        #b71c1c 20px
+    );
+}
+
+/* =========================================
+   A CRUZ VERMELHA SUTIL NO FUNDO
+   ========================================= */
+   .container::before {
+    content: "";
+    position: absolute;
+    /* Ajuste fino da posição se necessário */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    /* Desenhando a cruz usando gradientes - Cor um pouco mais viva */
+    background:
+        linear-gradient(#e53935, #e53935) center/50px 100% no-repeat,
+        linear-gradient(#e53935, #e53935) center/100% 50px no-repeat;
+    
+    /* OPACIDADE AUMENTADA (Era 0.04, mudei para 0.15) */
+    /* Se ainda achar fraca, teste 0.2 ou 0.25. Se achar muito forte, teste 0.1 */
+    opacity: 0.15; 
+    
+    z-index: 0; /* Fica no fundo */
+    pointer-events: none; /* Ignora o mouse */
+}
+
+/* Trazendo o conteúdo pra frente da cruz */
+h2, form, .input-group, button, p, a {
+    position: relative;
+    z-index: 1; 
+}
+
+/* =========================================
+   TÍTULOS E TEXTOS
+   ========================================= */
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* =========================================
+   CAMPOS DE ENTRADA (INPUTS)
+   ========================================= */
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #aaaaaa;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    background-color: #2a2a2a; /* Fundo do input escuro */
+    border: 1px solid #333333;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Quando o usuário clica no input (Focus) */
+input:focus {
+    outline: none;
+    border-color: #d32f2f; /* Borda fica vermelha */
+    box-shadow: 0 0 8px rgba(211, 47, 47, 0.3); /* Brilho vermelho sutil */
+}
+
+/* =========================================
+   BOTÕES
+   ========================================= */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #d32f2f; /* Vermelho médico */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+/* Efeito ao passar o mouse */
+button:hover {
+    background-color: #b71c1c; /* Fica um pouco mais escuro */
+}
+
+/* Efeito ao clicar */
+button:active {
+    transform: scale(0.98); /* Dá uma leve "afundada" */
+}
+
+/* =========================================
+   LINKS E RODAPÉ
+   ========================================= */
+p.link-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #aaaaaa;
+}
+
+a {
+    color: #ff6666; /* Vermelho claro para leitura no fundo escuro */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ff9999;
+    text-decoration: underline;
+}
+
+/* Mensagem de Erro do JS */
+#mensagemErro {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+#resposta {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #4caf50; /* Verde para mensagens de sucesso */
+}

@@ -1,0 +1,23 @@
+{
+  "name": "hospital",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.0",
+    "express": "^5.2.1",
+    "init": "^0.1.2",
+    "mysql2": "^3.20.0",
+    "node": "^25.8.2",
+    "nodemon": "^3.1.14"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuario</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="container"> <!-- aqui é tipo um groupBox para depois podermos alteralo no css e dentro dele todos serão alterados -->
+        <h2>Cadastro</h2>  
+
+        <input type="text" id="Nome" placeholder="Nome">
+        <input type="email" id="Email" placeholder="E-mail">
+        <input type="password" id="Senha" placeholder="Senha">
+
+        <button onclick="registrar()">Registrar</button> <!--É assim que se faz um botão-->
+        <button onclick="login()">Login</button>
+
+        <div id="resposta"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

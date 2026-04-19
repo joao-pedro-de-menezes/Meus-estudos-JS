@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus System | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">N</div>
+                <span>NEXUS</span>
+            </div>
+            <nav>
+                <button onclick="changeSection('usuarios')" id="btn-usuarios" class="nav-item active">
+                    <i class="fas fa-user-astronaut"></i> Usuários
+                </button>
+                <button onclick="changeSection('drogas')" id="btn-drogas" class="nav-item">
+                    <i class="fas fa-pills"></i> Medicamentos
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="main-title">Gestão de Usuários</h1>
+                <div class="api-status">
+                    <span id="status-text">Conectando...</span>
+                    <div id="status-dot" class="dot"></div>
+                </div>
+            </header>
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="input-busca" placeholder="Pesquisar por nome..." onkeyup="filtrarTabela()">
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(157, 80, 187, 0.2); color: var(--accent-purple);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total de Usuários</span>
+                        <b id="count-usuarios">0</b>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(255, 0, 128, 0.2); color: var(--accent-pink);">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Itens no Estoque</span>
+                        <b id="count-drogas">0</b>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-container">
+                <section class="card form-section">
+                    <h2 class="card-title"><i class="fas fa-edit"></i> Cadastro</h2>
+                    <form id="data-form">
+                        <div id="form-fields" class="form-grid">
+                            </div>
+                        <button type="submit" class="btn-submit">Confirmar Registro</button>
+                    </form>
+                </section>
+
+                <section class="card list-section">
+                    <h2 class="card-title"><i class="fas fa-table"></i> Registros Atuais</h2>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr id="table-header">
+                                    </tr>
+                            </thead>
+                            <tbody id="data-list">
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

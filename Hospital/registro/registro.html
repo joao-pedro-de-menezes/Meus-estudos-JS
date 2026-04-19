@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>  
+    <div class="container">
+        <h2><strong>Faça seu Registro</strong></h2>
+
+        <form id="formRegistro" onsubmit="registrar(event)">
+            
+            <div class="input-group">
+                <label for="Nome">Nome</label>
+                <input type="text" id="Nome" placeholder="Seu nome completo" required>
+            </div>
+
+            <div class="input-group">
+                <label for="Email">E-mail</label>
+                <input type="email" id="Email" placeholder="seu@email.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="Cargo">Cargo/Especialidade</label>
+                <input type="text" id="Cargo" placeholder="Ex: Clínico Geral" required>
+            </div>
+
+            <div class="input-group">
+                <label for="Senha">Senha</label>
+                <input type="password" id="Senha" placeholder="Crie uma senha" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="confirmaSenha">Confirme sua Senha</label>
+                <input type="password" id="confirmaSenha" placeholder="Repita a senha" required>
+            </div>
+
+            <p id="mensagemErro" style="color: red; display: none;">
+                As senhas não coincidem! Tente Novamente.
+            </p>
+
+            <button type="submit">Registrar</button>
+
+        </form>
+
+        <p class="link-footer">Já possui um login? <a href="../login/login.html">Entre agora!</a></p>
+
+        <div id="resposta"></div>
+    </div> 
+
+    <script src="script.js"></script>
+</body>
+</html>
